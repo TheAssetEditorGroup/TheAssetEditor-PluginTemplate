@@ -62,6 +62,12 @@ in that folder, and restart AssetEditor.
 
 Once a version is out, don't replace its files. Publish a new version instead.
 
+## Get it listed
+
+To add your plugin to the [plugin list](https://theasseteditorgroup.github.io/TheAssetEditor-Plugins/), open one pull
+request on [TheAssetEditor-Plugins](https://github.com/TheAssetEditorGroup/TheAssetEditor-Plugins#add-your-plugin). The
+list finds your later releases by itself.
+
 ## When a new AssetEditor comes out
 
 AssetEditor's code changes between releases, so plugins usually need a rebuild for each one. In your repo, go to
