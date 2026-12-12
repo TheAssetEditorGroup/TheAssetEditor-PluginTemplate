@@ -40,7 +40,10 @@ To run the tests: `dotnet test HelloEditor.sln`
 5. Put your name in `LICENSE`.
 
 What each part does, and what else a plugin can add, is in AssetEditor's
-[plugin developer guide](https://github.com/donkeyProgramming/TheAssetEditor/blob/master/AiDocumentation/plugin-developer-guide.md).
+[plugin developer guide](https://donkeyprogramming.github.io/TheAssetEditor/Documentation/PluginDeveloperGuide.html).
+The guide describes AssetEditor's master branch, and your plugin builds against the AssetEditor in the `TheAssetEditor`
+submodule. If the guide says that something is new in a later AssetEditor than that one, move the submodule first (see
+[When a new AssetEditor comes out](#when-a-new-asseteditor-comes-out)).
 
 ## Publish a release
 
@@ -57,8 +60,11 @@ git push origin v1.2.0
 A few minutes later, your repo has a release with the plugin as a zip. If the build or a test fails, or the tag doesn't
 match `Version`, nothing is published, and the **Actions** tab says why.
 
-To install it, people unzip it into `%USERPROFILE%\AssetEditor\Plugins\<plugin id>\`, so that `plugin.json` is directly
-in that folder, and restart AssetEditor.
+The workflow also attests the zip: it signs a record of which commit of your repo it was built from. The plugin list
+only takes releases that have one, so publish only this way, not by building the zip yourself or uploading it by hand.
+
+People install it in AssetEditor, under **Settings > Plugins**: from **Browse** once it's listed, or with **Install from
+file** and the zip.
 
 Once a version is out, don't replace its files. Publish a new version instead.
 
@@ -67,6 +73,13 @@ Once a version is out, don't replace its files. Publish a new version instead.
 To add your plugin to the [plugin list](https://theasseteditorgroup.github.io/TheAssetEditor-Plugins/), open one pull
 request on [TheAssetEditor-Plugins](https://github.com/TheAssetEditorGroup/TheAssetEditor-Plugins#add-your-plugin). The
 list finds your later releases by itself.
+
+## Updates to the shared workflows
+
+The two workflows in `.github/workflows` call shared ones in
+[TheAssetEditor-Plugins](https://github.com/TheAssetEditorGroup/TheAssetEditor-Plugins), pinned to one version. When
+there's a newer version, Dependabot opens a pull request that moves the pin. Merge it: the plugin list can start to need
+something that only a newer workflow does, and then your next release won't be listed until you have it.
 
 ## When a new AssetEditor comes out
 
