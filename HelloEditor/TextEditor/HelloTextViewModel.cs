@@ -16,7 +16,7 @@ namespace HelloEditor.TextEditor
     {
         readonly IPackFileService _packFileService;
         readonly IFileSaveService _saveService;
-        readonly IStandardDialogs _dialogs;
+        readonly IPackFileDialogs _dialogs;
         string _savedText = string.Empty;
 
         // The tab's title
@@ -30,7 +30,7 @@ namespace HelloEditor.TextEditor
         public int WordCount => Text.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries).Length;
         public ICommand SaveCommand { get; }
 
-        public HelloTextViewModel(IPackFileService packFileService, IFileSaveService saveService, IStandardDialogs dialogs, LocalizationManager localization)
+        public HelloTextViewModel(IPackFileService packFileService, IFileSaveService saveService, IPackFileDialogs dialogs, LocalizationManager localization)
         {
             _packFileService = packFileService;
             _saveService = saveService;

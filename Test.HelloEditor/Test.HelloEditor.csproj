@@ -25,6 +25,8 @@
 
     <ItemGroup>
         <ProjectReference Include="..\HelloEditor\HelloEditor.csproj" />
+        <!-- Only for its version, which HelloPluginManifestTests compare plugin.json's with -->
+        <ProjectReference Include="$(AssetEditorDir)AssetEditor\AssetEditor.csproj" />
         <ProjectReference Include="$(AssetEditorDir)Testing\Shared\Test.TestingUtility.csproj" />
     </ItemGroup>
 

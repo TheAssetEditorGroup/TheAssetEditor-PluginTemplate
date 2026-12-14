@@ -1,4 +1,4 @@
-using AnimationEditor.Common.BaseControl;
+using Editors.Shared.Core.Common.BaseControl;
 using HelloEditor.SceneEditor;
 using HelloEditor.TextEditor;
 using Microsoft.Extensions.DependencyInjection;
