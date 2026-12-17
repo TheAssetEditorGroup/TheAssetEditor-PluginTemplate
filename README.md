@@ -1,7 +1,9 @@
 # AssetEditor plugin template
 
 A working sample plugin for [AssetEditor](https://github.com/donkeyProgramming/TheAssetEditor), to copy when starting
-your own. It adds a text editor for `.hello` files, a 3D editor, a menu, a setting and a startup task.
+your own. It adds a text editor for `.hello` files, a 3D editor, a menu with a keyboard shortcut, a command that runs
+behind AssetEditor's progress window, a side panel, settings with their own page, a startup task, and an icon, tooltip
+and **Create** menu entry for `.hello` files in the pack tree.
 
 ## Set up
 
@@ -23,7 +25,8 @@ If you already cloned without the submodule, run `git submodule update --init --
 ## Try it
 
 Run `run.cmd`. It builds AssetEditor and the plugin, then starts AssetEditor with the plugin loaded. The first build
-takes a few minutes. The two editors are under **Tools**, and **Settings > Plugins** lists the plugin.
+takes a few minutes. The two editors are under **Tools**, the commands under **Hello**, the panel's checkbox under
+**View**, and the settings under **Settings > Plugin settings**. **Settings > Plugins** lists the plugin.
 
 Close AssetEditor before you build again, because it keeps the plugin's DLL open.
 

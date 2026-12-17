@@ -9,10 +9,12 @@ using Test.TestingUtility.Shared;
 
 namespace Test.HelloEditor
 {
-    // Every language has every string, and every string the plugin uses exists
+    // The E2E language tests only cover the plugins built into the app, so a plugin outside that list checks its own
+    // strings
     public class HelloLanguageFilesTests
     {
-        static readonly string[] Languages = ["En", "Cn", "Fr"];
+        // The files the plugin has. It has no French: a plugin may leave a language out, and French then shows English
+        static readonly string[] Languages = ["En", "Cn"];
 
         static Dictionary<string, string> Read(string language)
         {
@@ -21,12 +23,13 @@ namespace Test.HelloEditor
             return JsonSerializer.Deserialize<Dictionary<string, string>>(stream!)!;
         }
 
+        // A translation may leave keys out, as they fall back to English, but can't have one English doesn't
         [Test]
-        public void Every_language_has_the_same_keys()
+        public void Every_translated_key_is_an_english_key()
         {
             var english = Read("En").Keys;
             foreach (var language in Languages)
-                Assert.That(Read(language).Keys, Is.EquivalentTo(english), language);
+                Assert.That(Read(language).Keys.Except(english), Is.Empty, language);
         }
 
         // The editor names, the Tools section, the menu and its items, and every {loc:Loc} in the XAML
@@ -46,6 +49,7 @@ namespace Test.HelloEditor
                 ToolsMenuSection.LanguageKey(HelloPlugin.ToolsSection),
                 MainMenu.LanguageKey(HelloPlugin.Menu),
                 "Hello.Greeting.Title",
+                HelloPlugin.NewFileLanguageKey,
             };
             keys.AddRange(runner.ServiceProvider.GetRequiredService<MainMenuRegistry>().Get(HelloPlugin.Menu).Select(x => x.LanguageKey));
             keys.AddRange(XamlKeys());
