@@ -15,6 +15,9 @@ namespace HelloEditor.TextEditor
     public partial class HelloTextViewModel : ObservableObject, IEditorInterface, IFileEditor, ISaveableEditor
     {
         readonly IFileSaveService _saveService;
+        readonly IPackFileService _packFileService;
+        readonly IStandardDialogs _dialogs;
+        readonly LocalizationManager _localization;
         string _savedText = string.Empty;
 
         // The tab's title
@@ -28,11 +31,14 @@ namespace HelloEditor.TextEditor
         public int WordCount => Text.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries).Length;
         public ICommand SaveCommand { get; }
 
-        public HelloTextViewModel(IFileSaveService saveService, LocalizationManager localization)
+        public HelloTextViewModel(IFileSaveService saveService, IPackFileService packFileService, IStandardDialogs dialogs, LocalizationManager localization)
         {
             _saveService = saveService;
+            _packFileService = packFileService;
+            _dialogs = dialogs;
+            _localization = localization;
             _displayName = localization.Get(EditorNames.LanguageKey(HelloPlugin.HelloTextEditor));
-            SaveCommand = new RelayCommand(() => Save());
+            SaveCommand = new RelayCommand(SaveIntoEditablePack);
         }
 
         partial void OnTextChanged(string value)
@@ -49,6 +55,15 @@ namespace HelloEditor.TextEditor
             CurrentFile = file;
             DisplayName = file.Name;
             Text = _savedText;
+        }
+
+        // The Save button and Ctrl+S. Saving throws when there's no editable pack, so the user is told to set one first.
+        void SaveIntoEditablePack()
+        {
+            if (_packFileService.GetEditablePack() != null)
+                Save();
+            else
+                _dialogs.ShowDialogBox(_localization.Get("Dialog.NoEditablePack"), _localization.Get("Dialog.ErrorTitle"));
         }
 
         // Saves into the editable pack. SaveOpenFile asks where to save when the tab has no file yet, as one opened from
