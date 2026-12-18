@@ -2,17 +2,17 @@ using System.Text;
 using System.Windows.Input;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Shared.Core.Editors;
 using Shared.Core.PackFiles;
 using Shared.Core.PackFiles.Models;
 using Shared.Core.PackFiles.Utility;
 using Shared.Core.Services;
-using Shared.Core.ToolCreation;
 
 namespace HelloEditor.TextEditor
 {
     /// <summary>An editor for .hello files, which are UTF-8 text. One instance per tab: the view model is scoped, and
     /// each tab gets its own scope.</summary>
-    public partial class HelloTextViewModel : ObservableObject, IEditorInterface, IFileEditor, ISaveableEditor
+    public partial class HelloTextViewModel : ObservableObject, IFileEditor, ISaveEditor
     {
         readonly IFileSaveService _saveService;
         readonly IPackFileService _packFileService;
@@ -67,7 +67,7 @@ namespace HelloEditor.TextEditor
         }
 
         // Saves into the editable pack. SaveOpenFile asks where to save when the tab has no file yet, as one opened from
-        // the Tools menu, or when its file was deleted.
+        // the Editors menu, or when its file was deleted.
         public bool Save()
         {
             var saved = _saveService.SaveOpenFile(CurrentFile, ".hello", Encoding.UTF8.GetBytes(Text));

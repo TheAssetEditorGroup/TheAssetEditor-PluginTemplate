@@ -8,12 +8,12 @@ using HelloEditor.TextEditor;
 using Microsoft.Extensions.DependencyInjection;
 using Moq;
 using Shared.Core.Commands;
+using Shared.Core.Editors;
 using Shared.Core.PackFiles;
 using Shared.Core.PackFiles.Models;
 using Shared.Core.PackFiles.Models.FileSources;
 using Shared.Core.Plugins;
 using Shared.Core.Services;
-using Shared.Core.ToolCreation;
 using Shared.Ui.BaseDialogs.PackFileTree;
 using Shared.Ui.BaseDialogs.PackFileTree.ContextMenu;
 using Test.TestingUtility.Shared;
@@ -34,7 +34,7 @@ namespace Test.HelloEditor
 
             var hello = editors.Where(x => x.Id == HelloPlugin.HelloTextEditor || x.Id == HelloPlugin.HelloSceneEditor).ToList();
             Assert.That(hello, Has.Count.EqualTo(2));
-            Assert.That(hello.Select(x => x.ToolsMenuSection), Is.All.EqualTo(HelloPlugin.ToolsSection));
+            Assert.That(hello.Select(x => x.EditorsMenuSection), Is.All.EqualTo(HelloPlugin.EditorsSection));
             // Compared with what SharedEditorsPlugin registers on its own, so adding an editor there doesn't break this
             using var sharedOnlyRunner = new AssetEditorTestRunner([new SharedEditorsPlugin()]);
             var sharedOnly = sharedOnlyRunner.ServiceProvider.GetRequiredService<IEditorDatabase>().GetEditorInfos();
@@ -141,7 +141,7 @@ namespace Test.HelloEditor
         }
 
         [Test]
-        public void A_tab_from_the_tools_menu_asks_where_to_save()
+        public void A_tab_from_the_Editors_menu_asks_where_to_save()
         {
             using var runner = Boot();
             runner.CreateOutputPack();
