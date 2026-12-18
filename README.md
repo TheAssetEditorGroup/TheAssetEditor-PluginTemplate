@@ -3,7 +3,8 @@
 A working sample plugin for [AssetEditor](https://github.com/donkeyProgramming/TheAssetEditor), to copy when starting
 your own. It adds a text editor for `.hello` files, a 3D editor, a menu with a keyboard shortcut, a command that runs
 behind AssetEditor's progress window, a side panel, settings with their own page, a startup task, and an icon, tooltip
-and **Create** menu entry for `.hello` files in the pack tree.
+and **Create** menu entry for `.hello` files in the pack tree. AssetEditor's **File** and **Edit** menus work on the text
+editor, which also adds an **Edit** item of its own.
 
 ## Set up
 
